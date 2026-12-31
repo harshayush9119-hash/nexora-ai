@@ -1,11 +1,41 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>NEXORA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial;text-align:center}
+header{padding:22px;color:#a99aff;font-size:27px;font-weight:bold}
+.hero{padding:55px 18px}
+h1{font-size:38px;line-height:1.25}
+span{color:#9b8cff}
+p{color:#c1c8dc;line-height:1.7}
+button{background:#7865ff;color:white;border:0;padding:15px 25px;border-radius:10px;font-size:16px}
+h2{margin:35px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card{background:#192442;padding:24px 8px;border-radius:14px;border:1px solid #34416b}
+.card b{display:block;margin:12px 0}
+footer{padding:30px;color:#929bb4}
+</style>
 </head>
 <body>
-<h1>Welcome to NEXORA AI</h1>
-<p>Learn Skills. Master AI. Build Your Career.</p>
+<header>NEXORA AI</header>
+<section class="hero">
+<h1>Learn Skills.<br><span>Master AI.</span><br>Build Your Career.</h1>
+<p>Your personal AI career coach.<br>Learn, practise and prepare for your future.</p>
+<button onclick="document.getElementById('skills').scrollIntoView()">Explore Skills</button>
+</section>
+<h2 id="skills">Explore Your Skills</h2>
+<div class="grid">
+<div class="card">💻<b>Python</b>Programming + AI</div>
+<div class="card">📊<b>Data Analytics</b>Data + AI</div>
+<div class="card">🎨<b>Graphic Design</b>Design + AI</div>
+<div class="card">📢<b>Marketing</b>Marketing + AI</div>
+<div class="card">🔐<b>Cybersecurity</b>Security + AI</div>
+<div class="card">💰<b>Accounting</b>Finance + AI</div>
+</div>
+<footer>© 2026 NEXORA AI LABS<br>Learn. Practise. Grow.</footer>
 </body>
 </html>
