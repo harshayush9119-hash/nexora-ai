@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA AI LABS</title>
+<style>
+:root{--bg:#0b1020;--panel:#151f38;--panel2:#1d2b4b;--text:#f5f7ff;--muted:#b9c4dc;--accent:#9b87ff;--accent2:#6f5cff;--line:#304064}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(18px,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020ed;backdrop-filter:blur(10px);z-index:5}
+.brand{font-weight:800;color:var(--accent);letter-spacing:.5px}.nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--accent2);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
+main{max-width:1050px;margin:auto;padding:26px 18px 60px}.hero{padding:35px 0 28px}.eyebrow{color:var(--accent);font-weight:700}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:12px 0}.muted,p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin:8px 0}.icon{font-size:27px}.section-title{margin:30px 0 14px}.hidden{display:none!important}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#2a2852;color:#d6ceff;font-size:12px}
+.lesson{margin:12px 0}.lesson h3{margin-top:0}.code{background:#080d18;border:1px solid var(--line);border-radius:10px;padding:14px;font-family:monospace;white-space:pre-wrap;color:#d9d4ff}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1528;color:white;margin:7px 0 12px;font:inherit}
+.option{display:block;text-align:left;width:100%;margin:8px 0;background:var(--panel2);border:1px solid var(--line)}
+.feedback{padding:12px;border-radius:10px;background:var(--panel2);margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ NEXORA AI LABS</div>
+  <nav class="nav">
+    <button class="secondary" onclick="showPage('home')">Home</button>
+    <button class="secondary" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="secondary" onclick="showPage('python')">Python</button>
+  </nav>
+</header>
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="eyebrow">LEARN • BUILD • GROW</div>
+    <h1>Learn Skills.<br>Master AI.<br><span style="color:var(--accent)">Build Your Career.</span></h1>
+    <p>One place to learn practical skills, practise with projects and prepare for your future.</p>
+    <button onclick="showPage('dashboard')">Open Student Dashboard →</button>
+  </div>
+  <h2 class="section-title">Explore Your Skills</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">💻</div><h3>Python + AI</h3><p>Programming foundations and practical projects.</p><button onclick="showPage('python')">Start learning</button></div>
+    <div class="card"><div class="icon">📊</div><h3>Data Analytics</h3><p>Understand data and build useful insights.</p><span class="pill">Coming next</span></div>
+    <div class="card"><div class="icon">🎨</div><h3>Graphic Design</h3><p>Design skills and creative workflows.</p><span class="pill">Coming next</span></div>
+    <div class="card"><div class="icon">📢</div><h3>Marketing</h3><p>Learn digital marketing fundamentals.</p><span class="pill">Coming next</span></div>
+    <div class="card"><div class="icon">🔐</div><h3>Cybersecurity</h3><p>Learn security concepts responsibly.</p><span class="pill">Coming next</span></div>
+    <div class="card"><div class="icon">💰</div><h3>Accounting</h3><p>Build practical finance and accounting skills.</p><span class="pill">Coming next</span></div>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="hero"><div class="eyebrow">STUDENT SPACE</div><h1>Your Dashboard</h1><p>Keep learning, track completed lessons and move towards your career goals.</p></div>
+  <div class="grid">
+    <div class="card"><div class="icon">📚</div><h3>My Courses</h3><p>Python + AI learning path</p><button onclick="showPage('python')">Continue course</button></div>
+    <div class="card"><div class="icon">🧠</div><h3>AI Teacher</h3><p>Ask a question about the current Python lesson.</p><button onclick="showPage('python');document.getElementById('askBox').focus()">Open learning help</button></div>
+    <div class="card"><div class="icon">📈</div><h3>My Progress</h3><p id="progressText">0 of 3 lessons completed</p><div style="height:9px;background:#080d18;border-radius:9px;overflow:hidden"><div id="progressBar" style="height:9px;width:0;background:var(--accent)"></div></div></div>
+    <div class="card"><div class="icon">🎯</div><h3>Career Coach</h3><p>Start with a practical learning goal and build a project portfolio.</p><span class="pill">Career tools coming next</span></div>
+  </div>
+</section>
+
+<section id="python" class="hidden">
+  <div class="hero"><div class="eyebrow">COURSE 01 • BEGINNER</div><h1>Python Academy 🐍</h1><p>Start from the basics. Complete each lesson and try the quiz.</p></div>
+  <div class="card lesson">
+    <span class="pill">LESSON 1</span><h2>What is Python?</h2>
+    <p>Python is a programming language. We use it to give instructions to a computer and build programs, websites, data tools and AI applications.</p>
+    <p><b>Simple example:</b> We can ask Python to display a message on the screen.</p>
+    <div class="code">print("Hello, world!")</div>
+    <p><b>Meaning:</b> <code>print()</code> tells Python to show something on the screen.</p>
+    <button onclick="completeLesson(0)">Mark lesson complete</button>
+  </div>
+  <div class="card lesson">
+    <span class="pill">LESSON 2</span><h2>Variables</h2>
+    <p>A variable is a named place where a program stores a value.</p>
+    <div class="code">name = "Harsh"
+age = 20
+print(name)
+print(age)</div>
+    <p>Here, <code>name</code> stores text and <code>age</code> stores a number. You can change the values when needed.</p>
+    <button onclick="completeLesson(1)">Mark lesson complete</button>
+  </div>
+  <div class="card lesson">
+    <span class="pill">LESSON 3</span><h2>Data Types</h2>
+    <p>Data types tell Python what kind of value is being used.</p>
+    <div class="code">name = "Harsh"   # string (text)
+age = 20         # integer (whole number)
+price = 9.5      # float (decimal)
+is_ready = True  # boolean (True/False)</div>
+    <button onclick="completeLesson(2)">Mark lesson complete</button>
+  </div>
+  <div class="card">
+    <span class="pill">PRACTICE QUIZ</span><h2>Check your understanding</h2>
+    <p>What does <code>print("Hello")</code> do?</p>
+    <button class="option" onclick="answerQuiz(false)">A. Saves a file</button>
+    <button class="option" onclick="answerQuiz(true)">B. Displays Hello on the screen</button>
+    <button class="option" onclick="answerQuiz(false)">C. Deletes a variable</button>
+    <div id="quizFeedback" class="feedback hidden"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Ask for learning help</h2>
+    <p>This first version uses a simple built-in explanation helper. It is not connected to a live AI service yet.</p>
+    <textarea id="askBox" rows="3" placeholder="Example: Explain variables in simple words"></textarea>
+    <button onclick="localHelp()">Get explanation</button>
+    <div id="helpAnswer" class="feedback hidden"></div>
+  </div>
+</section>
+</main>
+<footer>NEXORA AI LABS • Learn skills. Build your future.</footer>
+<script>
+function showPage(id){
+  ['home','dashboard','python'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+  window.scrollTo(0,0);
+  if(id==='dashboard')updateProgress();
+}
+function getDone(){try{return JSON.parse(localStorage.getItem('nexoraDone')||'[false,false,false]')}catch(e){return [false,false,false]}}
+function completeLesson(i){let d=getDone();d[i]=true;localStorage.setItem('nexoraDone',JSON.stringify(d));updateProgress();alert('Lesson marked complete!');}
+function updateProgress(){let d=getDone(),n=d.filter(Boolean).length;document.getElementById('progressText').textContent=n+' of 3 lessons completed';document.getElementById('progressBar').style.width=(n/3*100)+'%';}
+function answerQuiz(ok){let el=document.getElementById('quizFeedback');el.classList.remove('hidden');el.textContent=ok?'Correct! print() displays the text on the screen.':'Not quite. Hint: print() displays output on the screen.';}
+function localHelp(){let q=document.getElementById('askBox').value.toLowerCase(),a='Try asking about print, variables or data types.';if(q.includes('print'))a='print() is a Python function that displays output on the screen. Example: print("Hello")';else if(q.includes('variable'))a='A variable is a named place to store a value. Example: score = 10';else if(q.includes('data type')||q.includes('datatype'))a='Common Python data types: str for text, int for whole numbers, float for decimals and bool for True/False.';else if(q.includes('python'))a='Python is a beginner-friendly programming language used for automation, data analysis, web development and AI.';let el=document.getElementById('helpAnswer');el.textContent=a;el.classList.remove('hidden');}
+updateProgress();
+</script>
+</body>
+</html>
